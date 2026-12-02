@@ -1041,7 +1041,7 @@ addEventListener('online',()=>{flushOutbox();resync();presUp()});
 setInterval(presUp,15000);setInterval(()=>{if(uid&&!document.hidden)resync()},30000);
 
 /* ===== Notifikasi push (saat aplikasi tertutup) ===== */
-const VAPID_PUBLIC='ISI_VAPID_PUBLIC_KEY';
+const VAPID_PUBLIC='BNGkQlPSJIxhTn02_uBbib4F08NHmFkJMvUywR50WqJHGhFZeARN5bi699_ctYI9tuXcb0Z7TXzyE-TcvQMHIWM';
 async function enablePush(){try{if(!uid||!('PushManager' in window)||!navigator.serviceWorker||!window.Notification||Notification.permission!=='granted'||VAPID_PUBLIC.indexOf('ISI_')===0)return;
   const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
   if(!sub){const b=(VAPID_PUBLIC+'='.repeat((4-VAPID_PUBLIC.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/'),k=Uint8Array.from(atob(b),c=>c.charCodeAt(0));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k})}
